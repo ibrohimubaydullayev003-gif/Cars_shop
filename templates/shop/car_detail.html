@@ -1,0 +1,86 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="detail-card">
+    <div class="row g-0">
+        <div class="col-md-6 col-12">
+            <div class="car-image-container h-100">
+                <img src="{{ car.image.url }}" class="car-detail-img img-fluid" alt="{{ car.name }}">
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-12 bg-white">
+            <div class="card-body p-4 p-lg-5 d-flex flex-column h-100 justify-content-between">
+                <div>
+                    <h1 class="fw-bold mb-3 text-dark">{{ car.name }}</h1>
+                    <div class="car-price display-5 fw-bold text-success mb-4">${{ car.price }}</div>
+                    
+                    <div class="car-description mb-4">
+                        <p class="text-secondary">{{ car.description|linebreaks }}</p>
+                    </div>
+                    
+                    <hr class="my-4 opacity-25">
+                    
+                    <div class="mt-3 car-meta-info">
+                        <p class="mb-2"><i class="fas fa-tag text-primary me-2"></i><strong>Category:</strong> {{ car.category.name }}</p>
+                        <p class="mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i><strong>Created:</strong> {{ car.created_at|date:"F d, Y" }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 d-flex flex-wrap gap-3 align-items-center">
+                    <a href="#" class="btn btn-success text-white px-4 py-2 fw-bold rounded-pill d-inline-flex align-items-center">
+                        <i class="fas fa-shopping-cart me-2"></i>Sotib olish
+                    </a>
+                    
+                    <a href="{% url 'car_update' car.id %}" class="btn btn-edit text-white px-4 py-2 rounded-pill d-inline-flex align-items-center">
+                        <i class="fas fa-edit me-2"></i>Edit
+                    </a>
+                    
+                    <a href="{% url 'car_delete' car.id %}" class="btn btn-delete text-white px-4 py-2 rounded-pill d-inline-flex align-items-center" 
+                       onclick="return confirm('Are you sure you want to delete {{ car.name }}?')">
+                        <i class="fas fa-trash-alt me-2"></i>Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-card {
+        background: #ffffff;
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .car-image-container {
+        overflow: hidden;
+        background-color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+    }
+
+    .car-detail-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 400px;
+        max-height: 600px;
+    }
+
+    /* На мобильных экранах картинка будет сверху, текст снизу без наложений */
+    @media (max-width: 767.98px) {
+        .car-image-container, .car-detail-img {
+            min-height: 250px;
+            max-height: 350px;
+        }
+        .card-body {
+            padding: 1.5rem !important;
+        }
+    }
+</style>
+{% endblock %}

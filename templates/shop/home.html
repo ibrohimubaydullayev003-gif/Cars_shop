@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold m-0">Available Cars</h3>
+    <a href="{% url 'car_create' %}" class="btn btn-success rounded-pill px-4">
+        <i class="fas fa-plus me-2"></i>Add New Car
+    </a>
+</div>
+
+
+<div class="row g-4">
+    {% for car in cars %}
+    <div class="col-md-6 col-lg-4">
+        <div class="car-card">
+            <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.name }}">
+            <div class="card-body">
+                <h5 class="car-title">{{ car.name }}</h5>
+                <div class="car-price">${{ car.price }}</div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'car_detail' car.id %}" class="btn btn-detail text-white flex-grow-1">
+                        <i class="fas fa-eye me-1"></i>Details
+                    </a>
+                    <a href="#" class="btn btn-success text-white rounded-pill flex-grow-1">
+                        <i class="fas fa-shopping-cart me-1"></i>Sotib olish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <i class="fas fa-car-side fa-3x text-muted mb-3"></i>
+        <h4>No cars found</h4>
+        <p>Try adjusting your search or add a new car.</p>
+        <a href="{% url 'car_create' %}" class="btn btn-primary rounded-pill">+ Add Car</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
